@@ -1,27 +1,35 @@
 # PRP Framework Quick Start Workshop
 
-Get hands-on with the PRP Framework in under 1h using Gemini or another agentic tool, with a real `Angular + Node.js + MongoDB` project.
+Get hands-on with the PRP Framework in under 1h using Claude Code, with a real `Angular + Node.js + MongoDB` project.
 
 ## Prerequisites
 
 - Node.js (v16+)
 - Docker
 - Git
-- An AI agentic coding tool, we will be using Gemini CLI
+- [Claude Code](https://claude.ai/download) installed and authenticated
 
 ## Step 1: Setup Project (10 min)
 
 We'll be working with the [Bezkoder Angular 17 + Node.js project](https://github.com/bezkoder/angular-17-node-project). This is a simple CRUD (Create, Read, Update, Delete) application for managing tutorials. It's deliberately simple so we can focus on learning the PRP framework rather than wrestling with complex application logic.
 
-Choose either **Option A** (using your agentic tool) or **Option B** (manual setup):
+Choose either **Option A** (using Claude Code) or **Option B** (manual setup):
 
-### Option A: Setup with Agentic Tool
+### Option A: Setup with Claude Code
 
-⚠️ This path requires giving the agent access to the terminal, meaning running it with the yolo mode flag: ` gemini --yolo`, allows the AI to automatically execute actions and commands without user confirmation. 
+This path requires giving Claude Code permission to execute terminal commands. You have several options:
 
-If you still feel uncomfortable with this, then proceed to the Option B: manual setup to start building the confidence.  
+```bash
+# Option 1: Auto-accept file edits only (recommended for beginners)
+claude --permission-mode acceptEdits
 
-These are the prompts I use with Claude Code. It only took this prompt to get everything set up: 
+# Option 2: Skip all permission prompts (use with caution)
+claude --dangerously-skip-permissions
+```
+
+> **Tip:** You can also approve commands one-by-one in the default mode - Claude Code will ask before executing each command.
+
+Use this prompt to get everything set up:
 
 ```
 Can you checkout and start the server and client of this project locally?
@@ -75,53 +83,65 @@ Test it: Open http://localhost:8081 in your browser and try creating a tutorial.
 
 ## Step 2: Create Project Context File (5 min)
 
-Create a context file for your agentic tool:
+Create a `CLAUDE.md` file at the root of your project. This is Claude Code's memory file that persists instructions across sessions.
 
-**For Gemini CLI:** Create `GEMINI.md` at the root folder.
+You can start by following the best practices [this example](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md), and adjusting it to your project.
 
-- You can start by copying [this example](https://codelabs.developers.google.com/gemini-cli-hands-on#9), and adjusting it a bit
-- ⚠️ Checkpoint: Can you start and stop all the services by asking the agentic tool? e.g. `Start all the services for this project`
-- Did it work? Do you need to fix the GEMINI.md file?
-- ⚠️ Check 2: Can you stop them?
+**What to include in CLAUDE.md:**
+- Project description and tech stack
+- How to start/stop services
+- Key commands (build, test, lint)
+- Project conventions and patterns
+
+### Checkpoints
+
+Test your CLAUDE.md by asking Claude Code:
+
+- **Checkpoint 1:** "Start all the services for this project"
+  - Did it work? If not, update your CLAUDE.md with the correct commands.
+- **Checkpoint 2:** "Stop all the services"
+  - Does Claude Code know how to stop them?
+
+> **Tip:** Claude Code also has **auto-memory** that learns your project patterns automatically. Check it with the `/memory` command.
 
 ## Step 3: Install PRP Framework (10 min)
 
-### Clone the PRP Repository and copy the contents
+Follow the official PRP Framework installation instructions:
 
-- See instructions in https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README.md
-- It's ok to copy all files to a `.claude/` folder, we will move what we need and adjust it to a `.gemini/` folder later.
+**[PRP Framework README](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README.md)**
 
+The README contains:
+- Installation steps for copying files to your `.claude/` folder
+- Overview of all available commands
+- Configuration options
 
-### Review the PRP Commands
+### Review the Core Commands
 
-From the PRP `README-for-DUMMIES` file in the PRP repo
+After installation, familiarize yourself with the core PRP workflow commands located in `.claude/commands/prp-core/`:
 
-Read these to understand the workflow:
-- [The Project Foreman (/prp-task-create)](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md#-the-project-foreman-prp-task-create) - Creates implementation plans
-- [The Specialist Crew (/prp-task-execute)](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md#-the-specialist-crew-prp-task-execute) - Executes the plan
-
-### Copy PRP Commands to Your Project
-
-- Review these two slash commands in your project, should be inside `.claude/commands/prp-commands`
-- Copy them to the gemini folder e.g. `.gemini/commands/prp-commands` (Create the path if it does not exist)
-
-
+| Command | Description |
+|---------|-------------|
+| `/prp-prd` | Interactive PRD generator with implementation phases |
+| `/prp-plan` | Create implementation plan (from PRD or free-form input) |
+| `/prp-implement` | Execute a plan with validation loops |
 
 ## Step 4: Try the PRP Workflow (15 min)
 
-For each command bellow that we want to use, we need to adapt it to the gemini format, which is `.toml`
+### The Core Workflow
 
-- Adapt the command format to the agentic tool, in this case to Gemini: See [Gemini CLI custom commands](See https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md)
-- This prompt worked for me:
+The PRP Framework uses a three-step workflow:
 
 ```
-Can you please change the @.gemini/commands/prp-spec-create.md  so it complies with the gemini cli format for custom commands? https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md . Among the changes they most be .toml format with that extension. Read the documents and propose a plan of action to modify the file  
+/prp-prd → /prp-plan → /prp-implement
 ```
 
+1. **`/prp-prd`** - Generate a Product Requirements Document interactively
+2. **`/prp-plan`** - Create an implementation plan from the PRD (or free-form input)
+3. **`/prp-implement`** - Execute the plan with built-in validation loops
 
 ### Exercise: Add a Category Field
 
-**Step 1 - Plan:** Run `/prp-task-create` with:
+**Step 1 - Plan:** Run `/prp-plan` with:
 
 ```
 Add a "category" field to tutorials:
@@ -139,7 +159,7 @@ Add a "category" field to tutorials:
 **Step 3 - Execute:** If the plan looks good, run:
 
 ```
-/prp-task-execute
+/prp-implement
 ```
 
 **Step 4 - Test:**
@@ -150,22 +170,65 @@ Add a "category" field to tutorials:
 ### Key Workflow
 
 ```
-Describe task → /prp-task-create → Review plan → /prp-task-execute → Test
+Describe task → /prp-plan → Review plan → /prp-implement → Test
 ```
 
+For more complex features, start with `/prp-prd` to generate a full PRD first.
+
 Refer to [The Step-by-Step Process](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md#the-step-by-step-process-) to refresh the workflow and commands.
+
+## Claude Code Tips & Features
+
+### Permission Modes
+
+Claude Code offers several permission modes for different workflows:
+
+| Mode | Flag | Use Case |
+|------|------|----------|
+| Default | (none) | Ask before each action |
+| Accept Edits | `--permission-mode acceptEdits` | Auto-accept file changes |
+| Plan Mode | `--permission-mode plan` | Read-only analysis, no execution |
+| Bypass | `--dangerously-skip-permissions` | Skip all prompts (isolated environments) |
+
+### Session Management
+
+```bash
+claude -c                    # Continue most recent conversation
+claude -r "session-name"     # Resume a specific session
+```
+
+Use `/session rename "my-feature"` to name your sessions for easy retrieval.
+
+### Useful Commands
+
+| Command | Description |
+|---------|-------------|
+| `/cost` | See token usage and costs for the session |
+| `/memory` | View and edit auto-learned project patterns |
+| `/compact` | Compress context when running low on space |
+| `/doctor` | Check Claude Code installation health |
+
+
+### Built-in Subagents
+
+Claude Code has specialized agents for different tasks:
+- **Explore** - Fast, read-only codebase analysis
+- **Plan** - Research-focused agent for gathering context
+
+These run automatically when appropriate, or you can invoke them via the Task tool.
 
 ## Next Steps (Optional)
 
 ### Try More Exercises
 
-- **Try `/prp-spec-create` → `/prp-spec-execute`** - For more complex features
+- **Try `/prp-prd` → `/prp-plan` → `/prp-implement`** - For more complex features that need a full PRD
 
 ### Learn More
 
 - [PRP README for DUMMIES](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md) - Complete framework guide
 - [Common Mistakes to Avoid](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md#common-mistakes-dont-do-these-)
 - [Command Chaining](https://github.com/Wirasm/PRPs-agentic-eng/blob/development/README-for-DUMMIES.md#-command-chaining)
+- [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
 
 ## Quick Reference
 
@@ -184,10 +247,14 @@ docker logs mongodb-bezkoder   # View logs
 angular-17-node-project/
 ├── angular-17-client/          # Frontend (Angular)
 ├── node-express-mongodb-server/ # Backend (Node.js + Express)
+├── CLAUDE.md                   # Project context for Claude Code
+└── .claude/
+    └── commands/
+        └── prp-core/           # PRP Framework commands
 ```
 
 ### Key Links
 
 - [Project Repository](https://github.com/bezkoder/angular-17-node-project)
 - [PRP Framework](https://github.com/Wirasm/PRPs-agentic-eng)
-- [Gemini Custom Slash Commands](https://cloud.google.com/blog/topics/developers-practitioners/gemini-cli-custom-slash-commands)
+- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
