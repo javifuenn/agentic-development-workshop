@@ -1,0 +1,85 @@
+<div>
+  <div class="submit-form">
+    @if (!submitted) {
+    <div class="form-group">
+      <label for="course-title">Course title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="course-title"
+        required
+        [(ngModel)]="course.title"
+        name="courseTitle"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="course-desc">Description (optional)</label>
+      <textarea
+        class="form-control"
+        id="course-desc"
+        rows="2"
+        [(ngModel)]="course.description"
+        name="courseDesc"
+      ></textarea>
+    </div>
+
+    <h5 class="mt-4">Phases</h5>
+    <p class="small text-muted">Each phase has one video (YouTube link or embed URL).</p>
+
+    @for (phase of course.phases; track $index) {
+    <div class="card mb-3 phase-editor">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong>Phase {{ $index + 1 }}</strong>
+          @if ((course.phases?.length || 0) > 1) {
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            (click)="removePhase($index)"
+          >
+            Remove
+          </button>
+          }
+        </div>
+        <div class="form-group">
+          <label [attr.for]="'phase-title-' + $index">Phase title</label>
+          <input
+            type="text"
+            class="form-control"
+            [id]="'phase-title-' + $index"
+            [(ngModel)]="phase.title"
+            [name]="'phaseTitle' + $index"
+            required
+          />
+        </div>
+        <div class="form-group mb-0">
+          <label [attr.for]="'phase-video-' + $index">Video URL</label>
+          <input
+            type="url"
+            class="form-control"
+            [id]="'phase-video-' + $index"
+            [(ngModel)]="phase.videoUrl"
+            [name]="'phaseVideo' + $index"
+            placeholder="https://www.youtube.com/watch?v=..."
+            required
+          />
+        </div>
+      </div>
+    </div>
+    }
+
+    <button type="button" class="btn btn-outline-primary mb-3" (click)="addPhase()">
+      Add phase
+    </button>
+
+    <div>
+      <button (click)="saveCourse()" class="btn btn-success">Save course</button>
+    </div>
+    } @else {
+    <h4>Course saved!</h4>
+    <button class="btn btn-success" (click)="newCourse()">Add another</button>
+    <a routerLink="/courses" class="btn btn-link">Back to list</a>
+    }
+  </div>
+</div>

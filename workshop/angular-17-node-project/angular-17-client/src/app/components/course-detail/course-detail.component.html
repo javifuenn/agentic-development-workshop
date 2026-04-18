@@ -1,0 +1,34 @@
+@if (course) {
+<div>
+  <h2>{{ course.title }}</h2>
+  @if (course.description) {
+  <p class="text-muted">{{ course.description }}</p>
+  }
+
+  @for (phase of sortedPhases; track phase.id || $index) {
+  <section class="phase-card card mb-4">
+    <div class="card-header">
+      <h5 class="mb-0">{{ phase.title }}</h5>
+    </div>
+    <div class="card-body p-0">
+      <div class="embed-responsive embed-responsive-16by9 video-wrap">
+        <iframe
+          class="embed-responsive-item"
+          [src]="safeEmbed(phase.videoUrl)"
+          title="{{ phase.title }}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+  }
+
+  @if (sortedPhases.length === 0) {
+  <p class="text-muted">No phases yet. Add phases when creating a course.</p>
+  }
+
+  <a routerLink="/courses" class="btn btn-outline-secondary">Back to courses</a>
+</div>
+}
