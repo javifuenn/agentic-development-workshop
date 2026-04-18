@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(docker --version)",
+      "Bash(docker info *)",
+      "Bash(git clone *)",
+      "Bash(docker run *)",
+      "Bash(npm install *)",
+      "Bash(node .)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(curl -s http://localhost:8080/api/tutorials)",
+      "Bash(xargs ls *)"
+    ]
+  }
+}
